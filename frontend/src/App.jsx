@@ -9,7 +9,8 @@ import { compareAlerts, getAlertKey } from "./lib/alerts";
 import { formatClock } from "./lib/format";
 import { calculateStats } from "./lib/telemetry";
 
-const API_URL = "http://127.0.0.1:8000/api/alerts";
+const API_BASE = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+const API_URL = `${API_BASE}/api/alerts`;
 const POLL_INTERVAL_MS = 2000;
 
 export default function App() {
